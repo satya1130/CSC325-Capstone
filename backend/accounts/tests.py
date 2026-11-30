@@ -12,13 +12,12 @@ class SignupTests(TestCase):
     def test_successful_signup_creates_hashed_account_and_signs_in(self):
         response = self.client.post(reverse("accounts:signup"), {
             "username": "fan_one",
-            "email": "fan@example.com",
             "password1": PASSWORD,
             "password2": PASSWORD,
         })
         self.assertRedirects(response, "/brawl/", fetch_redirect_response=False)
         user = User.objects.get(username="fan_one")
-        self.assertEqual(user.email, "fan@example.com")
+        self.assertEqual(user.email, "")
         self.assertTrue(user.check_password(PASSWORD))
         self.assertNotEqual(user.password, PASSWORD)
         self.assertEqual(self.client.get("/brawl/").status_code, 200)
@@ -27,7 +26,6 @@ class SignupTests(TestCase):
         User.objects.create_user("taken", "a@example.com", PASSWORD)
         response = self.client.post(reverse("accounts:signup"), {
             "username": "taken",
-            "email": "b@example.com",
             "password1": PASSWORD,
             "password2": PASSWORD,
         })
@@ -35,33 +33,31 @@ class SignupTests(TestCase):
         self.assertContains(response, "already exists")
         self.assertEqual(User.objects.filter(username="taken").count(), 1)
 
-    def test_duplicate_email_is_rejected(self):
-        User.objects.create_user("first", "same@example.com", PASSWORD)
-        response = self.client.post(reverse("accounts:signup"), {
-            "username": "second",
-            "email": "SAME@example.com",
-            "password1": PASSWORD,
-            "password2": PASSWORD,
-        })
-        self.assertContains(response, "email already exists")
-        self.assertFalse(User.objects.filter(username="second").exists())
+    def test_signup_form_only_requests_username_and_passwords(self):
+        response = self.client.get(reverse("accounts:signup"))
+        self.assertEqual(
+            list(response.context["form"].fields),
+            ["username", "password1", "password2"],
+        )
 
     def test_invalid_registration_shows_validation_errors(self):
         response = self.client.post(reverse("accounts:signup"), {
             "username": "bad",
-            "email": "not-an-email",
             "password1": "123",
             "password2": "456",
         })
         self.assertEqual(response.status_code, 200)
         self.assertFalse(User.objects.filter(username="bad").exists())
-        self.assertContains(response, "Enter a valid email address")
         self.assertContains(response, "password")
 
 
 class LoginLogoutTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user("member", "m@example.com", PASSWORD)
+
+    def test_login_form_only_requests_username_and_password(self):
+        response = self.client.get(reverse("accounts:login"))
+        self.assertEqual(list(response.context["form"].fields), ["username", "password"])
 
     def test_successful_login_redirects_to_brawl(self):
         response = self.client.post(reverse("accounts:login"), {
