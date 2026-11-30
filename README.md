@@ -1,5 +1,8 @@
 # Marvel Clash — CSC 325 Capstone
 
+> **Final CSC 325 submission guide (November 30, 2026):** [Read the consolidated final project documentation](docs/FINAL_CAPSTONE_SUBMISSION.md) for the current requirements, system specifications, installation steps, as-built architecture and UML diagrams, MongoDB schema, Figma designs, passing CI/test evidence and submission checklist. This guide is based on the implemented code and preserves historical sprint material below. **Updated account flow:** signup now uses username, password and confirm password (no required email) after merged [PR #114](https://github.com/satya1130/CSC325-Capstone/pull/114). Older dated notes mentioning a required email describe the pre-PR-114 flow.
+
+
 **Team:** Satya, Kyle, Aryan, and Salih  
 **Repository:** https://github.com/satya1130/CSC325-Capstone
 
@@ -44,7 +47,7 @@ A related Favorites persistence task [#47](https://github.com/satya1130/CSC325-C
 
 | Route | Method | Purpose |
 |---|---|---|
-| `/accounts/signup/` | GET, POST | Register with username, email, password and password confirmation. Passwords are validated and hashed by Django's `django.contrib.auth`; the new member is signed in and sent to `/brawl/`. |
+| `/accounts/signup/` | GET, POST | Register with username, password and password confirmation (email not required). Passwords are validated and hashed by Django's `django.contrib.auth`; the new member is signed in and sent to `/brawl/`. |
 | `/accounts/login/` | GET, POST | Log in with Django's authentication system. Honours `?next=` only for same-site URLs (unsafe external targets are ignored). |
 | `/accounts/logout/` | POST only | Logs out and flushes the server-side session. GET returns 405. |
 | `/accounts/admin-control/` | GET | Admin Control Room placeholder (see permissions below). |
@@ -87,7 +90,7 @@ No new environment variables or secrets were added. Existing `MONGODB_URI`, `DJA
 
 ### Tests
 
-- `accounts/tests.py`: registration success and rejection (duplicate username and email, invalid input), login success and failure, safe and unsafe `next`, session persistence, logout invalidation, guest and member access, admin-only denial and admin access, and denied modification of protected roster content.
+- `accounts/tests.py`: registration success and rejection (duplicate username, invalid input; signup has no email field), login success and failure, safe and unsafe `next`, session persistence, logout invalidation, guest and member access, admin-only denial and admin access, and denied modification of protected roster content.
 - `characters/test_selection.py`: guest select, persistence, change, remove, invalid and missing IDs.
 - Existing `characters/test_brawl.py`, roster, and AI tests are unchanged.
 
