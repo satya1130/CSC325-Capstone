@@ -162,3 +162,41 @@ class PermissionTests(TestCase):
             response = self.client.post("/api/characters/", data=payload, content_type="application/json")
             self.assertEqual(response.status_code, 405)
         self.assertFalse(Character.objects.filter(name="Hacked").exists())
+
+
+class HeaderLayoutTests(TestCase):
+    """Shared header stays consistent without changing authentication behavior."""
+
+    def test_guest_header_keeps_brand_before_music_and_login_to_right(self):
+        for path in ("/", reverse("accounts:login"), reverse("accounts:signup")):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                html = response.content.decode()
+                self.assertLess(html.index('class="brand"'), html.index('id="music-controls"'))
+                self.assertLess(html.index('id="music-controls"'), html.index('class="account-links"'))
+                self.assertLess(html.index('class="account-links"'), html.index('Log in</a>'))
+                self.assertIn('class="music-buttons"', html)
+                self.assertIn('class="music-volume-row"', html)
+                self.assertIn('id="music-now-playing"', html)
+                self.assertIn('id="music-next"', html)
+
+    def test_member_brawl_header_keeps_back_link_and_logout_on_right(self):
+        member = User.objects.create_user("header_member", password=PASSWORD)
+        self.client.force_login(member)
+        response = self.client.get("/brawl/")
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        self.assertEqual(html.count('>Back to roster</a>'), 1)
+        self.assertLess(html.index('id="music-controls"'), html.index('class="account-links"'))
+        self.assertLess(html.index('class="account-links"'), html.index('>Back to roster</a>'))
+        self.assertIn('Signed in as', html)
+        self.assertIn('Log out', html)
+
+    def test_navigation_does_not_show_account_links_inside_music_controls(self):
+        response = self.client.get("/")
+        html = response.content.decode()
+        music = html.split('id="music-controls"', 1)[1].split('class="account-links"', 1)[0]
+        self.assertNotIn('Log in</a>', music)
+        self.assertNotIn('Sign up</a>', music)
+        self.assertIn('id="music-volume"', music)
