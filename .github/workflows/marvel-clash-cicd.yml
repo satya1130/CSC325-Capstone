@@ -89,9 +89,9 @@ jobs:
       - name: Test standalone roster filtering
         working-directory: frontend/roster
         run: node --test roster.test.cjs
-      - name: Test alphabetical power dropdown and filter behavior
+      - name: Test roster filter and music shuffle controls
         working-directory: backend/characters/static/characters
-        run: node --test roster-powers-dropdown.test.cjs
+        run: node --test roster-powers-dropdown.test.cjs background-music.test.cjs
 
   eval:
     name: Eval - AI Features Quality and Safety
