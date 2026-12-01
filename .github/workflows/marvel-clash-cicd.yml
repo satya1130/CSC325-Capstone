@@ -92,6 +92,33 @@ jobs:
       - name: Test roster filter and music shuffle controls
         working-directory: backend/characters/static/characters
         run: node --test roster-powers-dropdown.test.cjs background-music.test.cjs
+      - name: Verify soundtrack duration matches the 10-song shuffle timeline
+        run: |
+          python - <<'PY'
+          import json
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          soundtrack = Path("backend/characters/static/characters/marvel-clash-soundtrack.mp3")
+          assert soundtrack.is_file(), "Soundtrack MP3 is missing"
+          print(f"Soundtrack bytes: {soundtrack.stat().st_size}")
+          assert shutil.which("ffprobe"), "ffprobe is required to verify MP3 metadata on the Ubuntu runner"
+          details = subprocess.run(
+              ["ffprobe", "-v", "error", "-show_entries", "format=duration:format_tags=title,artist",
+               "-of", "json", str(soundtrack)],
+              text=True, capture_output=True, check=True
+          )
+          metadata = json.loads(details.stdout)["format"]
+          duration = float(metadata["duration"])
+          print(f"Soundtrack metadata: {metadata}")
+          print(f"Soundtrack duration: {duration:.3f} sec")
+          assert 4050 < duration < 4080, (
+              "The committed MP3 must be the same ~67:42 full mix as the "
+              "uploaded original, or the fixed 10-song chapter offsets may be wrong"
+          )
+          assert duration >= 1354.103, "Audio is shorter than the first ten chapters"
+          PY
 
   eval:
     name: Eval - AI Features Quality and Safety
