@@ -89,9 +89,27 @@ jobs:
       - name: Test standalone roster filtering
         working-directory: frontend/roster
         run: node --test roster.test.cjs
-      - name: Test alphabetical power dropdown and filter behavior
+      - name: Test roster filter and music shuffle controls
         working-directory: backend/characters/static/characters
-        run: node --test roster-powers-dropdown.test.cjs
+        run: node --test roster-powers-dropdown.test.cjs background-music.test.cjs
+      - name: Verify soundtrack duration matches the 10-song shuffle timeline
+        run: |
+          python -m pip install --quiet mutagen==1.47.0
+          python - <<'PY'
+          from pathlib import Path
+          from mutagen.mp3 import MP3
+
+          soundtrack = Path("backend/characters/static/characters/marvel-clash-soundtrack.mp3")
+          assert soundtrack.is_file(), "Soundtrack MP3 is missing"
+          print(f"Soundtrack bytes: {soundtrack.stat().st_size}")
+          duration = float(MP3(str(soundtrack)).info.length)
+          print(f"Soundtrack duration: {duration:.3f} sec")
+          assert 4050 < duration < 4080, (
+              "The committed MP3 must be the same ~67:42 full mix as the "
+              "uploaded original, or the fixed 10-song chapter offsets may be wrong"
+          )
+          assert duration >= 1354.103, "Audio is shorter than the first ten chapters"
+          PY
 
   eval:
     name: Eval - AI Features Quality and Safety
