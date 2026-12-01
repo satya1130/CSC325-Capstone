@@ -23,3 +23,106 @@
 .auth-switch{color:#adb8ca;font-size:14px;margin-top:20px}
 .auth-switch a{color:#ff8d8d;font-weight:700}
 @media(max-width:520px){.account-nav{width:100%;justify-content:flex-start}.auth-card{margin:24px 0}}
+
+
+/* Shared header: fixed logo at left, compact stacked music next to it,
+   and account/Brawl links pushed to the far right. */
+.topbar{
+  justify-content:flex-start;
+  flex-wrap:nowrap;
+  gap:clamp(14px,2vw,28px);
+}
+.topbar .brand{flex:0 0 auto;}
+.account-nav{
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(12px,2vw,24px);
+  flex-wrap:nowrap;
+  font-size:14px;
+}
+.account-links{
+  display:flex;
+  flex:0 1 auto;
+  min-width:0;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:clamp(10px,1.2vw,18px);
+  margin-left:auto;
+}
+.account-links a,.account-links .link-button{white-space:nowrap;}
+.music-controls{
+  display:grid;
+  flex:0 0 clamp(220px,22vw,278px);
+  gap:4px;
+  min-width:0;
+  padding:7px 10px;
+  border:1px solid #3a465e;
+  border-radius:10px;
+  background:#151c2b;
+  line-height:1.2;
+}
+.music-buttons{display:flex;align-items:center;gap:15px;min-width:0;}
+.music-buttons .link-button{
+  white-space:nowrap;
+  font-size:13px;
+  min-height:26px;
+}
+.music-volume-row{
+  display:grid;
+  grid-template-columns:auto minmax(65px,1fr) auto;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  font-size:12px;
+  color:#d5ddeb;
+}
+.music-volume-row input{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:18px;
+  accent-color:#a5cbff;
+  cursor:pointer;
+}
+.music-volume-row output{font-variant-numeric:tabular-nums;}
+#music-now-playing{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:12px;
+  color:#bdc7db;
+}
+#music-status{
+  display:block;
+  min-width:0;
+  font-size:11px;
+  line-height:1.4;
+  color:#ffb2b2;
+}
+#music-status:empty{display:none;}
+/* Keep the logo and music adjacent at tablet widths; links wrap in
+   their own area rather than stretching a single oversized toolbar. */
+@media(max-width:1100px){
+  .topbar{gap:14px;}
+  .account-nav{flex-wrap:wrap;gap:10px;}
+  .music-controls{flex-basis:240px;}
+  .account-links{margin-left:auto;}
+}
+/* On phones the existing logo stays top-left; music moves beneath it
+   instead of shrinking into an unreadable row or covering login links. */
+@media(max-width:700px){
+  .topbar{align-items:flex-start;flex-wrap:wrap;gap:10px;}
+  .account-nav{flex:1 1 100%;width:100%;gap:10px;}
+  .music-controls{flex:0 1 258px;max-width:100%;}
+  .account-links{flex:1 1 210px;justify-content:flex-end;}
+}
+@media(max-width:450px){
+  .account-links{flex-basis:100%;justify-content:flex-end;}
+}

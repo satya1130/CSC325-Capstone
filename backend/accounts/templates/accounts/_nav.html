@@ -1,26 +1,33 @@
 {% load static %}
-<nav class="account-nav" aria-label="Account">
-    <a href="/brawl/" class="brawl-link">Brawl Arena</a>
-    {% if user.is_authenticated %}
-        <span class="account-user">Signed in as <strong>{{ user.username }}</strong></span>
-        {% if user.is_staff %}<a href="{% url 'accounts:admin_control' %}">Admin</a>{% endif %}
-        <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
-            {% csrf_token %}
-            <button type="submit" class="link-button">Log out</button>
-        </form>
-    {% else %}
-        <a href="{% url 'accounts:login' %}">Log in</a>
-        <a href="{% url 'accounts:signup' %}">Sign up</a>
-    {% endif %}
-    <div id="music-controls" role="group" aria-label="Background music" style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+<nav class="account-nav" aria-label="Account and background music">
+    <div id="music-controls" class="music-controls" role="group" aria-label="Background music">
         <audio id="background-music" src="{% static 'characters/marvel-clash-soundtrack.mp3' %}" preload="metadata"></audio>
-        <button type="button" id="music-toggle" class="link-button" aria-pressed="false">🔇 Music off</button>
-        <button type="button" id="music-next" class="link-button" aria-label="Skip to next shuffled song">⏭ Next</button>
-        <label for="music-volume" style="font-size:0.85rem">Volume</label>
-        <input id="music-volume" type="range" min="0" max="100" value="15" style="width:5rem">
-        <output id="music-volume-value" for="music-volume">15%</output>
-        <span id="music-now-playing" aria-live="polite" style="font-size:0.85rem"></span>
-        <span id="music-status" role="status" aria-live="polite" style="font-size:0.8rem"></span>
+        <div class="music-buttons">
+            <button type="button" id="music-toggle" class="link-button" aria-pressed="false">🔇 Music off</button>
+            <button type="button" id="music-next" class="link-button" aria-label="Skip to next shuffled song">⏭ Next</button>
+        </div>
+        <div class="music-volume-row">
+            <label for="music-volume">Volume</label>
+            <input id="music-volume" type="range" min="0" max="100" value="15">
+            <output id="music-volume-value" for="music-volume">15%</output>
+        </div>
+        <span id="music-now-playing" aria-live="polite"></span>
+        <span id="music-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="account-links">
+        {% if request.path == '/brawl/' %}<a href="/">Back to roster</a>{% endif %}
+        <a href="/brawl/" class="brawl-link">Brawl Arena</a>
+        {% if user.is_authenticated %}
+            <span class="account-user">Signed in as <strong>{{ user.username }}</strong></span>
+            {% if user.is_staff %}<a href="{% url 'accounts:admin_control' %}">Admin</a>{% endif %}
+            <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="link-button">Log out</button>
+            </form>
+        {% else %}
+            <a href="{% url 'accounts:login' %}">Log in</a>
+            <a href="{% url 'accounts:signup' %}">Sign up</a>
+        {% endif %}
     </div>
     <script src="{% static 'characters/background-music.js' %}" defer></script>
 </nav>
