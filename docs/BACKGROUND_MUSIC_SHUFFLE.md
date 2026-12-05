@@ -1,6 +1,6 @@
 # Marvel Clash — Background Music Shuffle (PR #116)
 
-> **Status:** Draft feature for review; not merged or independently verified in a production browser. Based on the user-provided `Marvel Lofi Themes | 1 Hour Mix` MP3, whose embedded chapter tags identify the songs listed below.
+> **Status:** PR #116 merged December 1, 2026; CI/CD passed on the December 1 main revision, including shuffle tests and soundtrack duration validation. Production browser playback and reuse permissions have not been independently verified. Based on the user-provided `Marvel Lofi Themes | 1 Hour Mix` MP3, whose embedded chapter tags identify the songs listed below.
 
 ## Why the mix is chaptered
 
@@ -35,7 +35,7 @@ The supplied MP3 is about **67 minutes 42 seconds** long (`4062.380` seconds). I
 ## QA and CI
 
 - Node tests: `cd backend/characters/static/characters && node --test background-music.test.cjs`.
-- CI/CD also runs the new Node tests alongside the existing roster filtering tests.
+- CI/CD runs the Node tests alongside roster filtering tests. [December 1 workflow](https://github.com/satya1130/CSC325-Capstone/actions/runs/46724784959) passed both the music shuffle tests and soundtrack duration validation. [PR #117](https://github.com/satya1130/CSC325-Capstone/pull/117) subsequently reorganized the shared header without changing shuffle logic.
 - In a real browser, test the shared controls on the homepage, signup/login, and Brawl page, including mobile, music on/off, volume changes, `Next`, a complete chapter boundary, navigation while music is playing, reload, and autoplay restriction recovery.
 - Independently confirm the `marvel-clash-soundtrack.mp3` in this PR contains the **same arrangement and timings** as the uploaded source, since only the source-uploaded mix's chapter metadata was available for segment analysis.
 - Confirm licensing or reuse permissions and attribution for the selected soundtrack before production distribution.
