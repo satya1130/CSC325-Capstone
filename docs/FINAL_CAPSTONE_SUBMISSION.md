@@ -3,7 +3,8 @@
 **CSC 325 Software Engineering | Team: Kyle, Aryan, Salih, and Satya**  
 **Repository:** https://github.com/satya1130/CSC325-Capstone  
 **Deployed website:** https://csc325-capstone.onrender.com/  
-**Documentation audit:** November 30, 2026
+**Final video presentation:** https://youtu.be/U4QvSnV-7hU  
+**Documentation audit:** December 5, 2026
 
 > This document describes the **implemented Django project on `main`**, not every feature shown in early Figma concepts. It supplements the detailed [main README](../README.md), [repository map](REPOSITORY_MAP.md), [project requirements](../Project_Description.md), and dated [website status report](CURRENT_WEBSITE_STATUS_2026-11-24.md). It does not replace historical sprint records. Links to successful CI runs verify the repository build and tests, not independent production browser testing.
 
@@ -47,6 +48,10 @@ For dependency versions use the root [requirements.txt](../requirements.txt), wh
 - **Staff:** member capabilities plus staff-restricted `/accounts/admin-control/`; full Django admin permissions are checked separately by Django.
 
 **Current authentication (merged PR [#114](https://github.com/satya1130/CSC325-Capstone/pull/114)):** Signup collects **username, password, confirm password**; it does **not** require email. Login collects **username and password**. Signup signs the user in and redirects to `/brawl/`; logout is POST only. Earlier README statements that email is required describe the pre-PR-114 implementation.
+
+### Final soundtrack and shared navigation
+
+The December 1 release includes optional background music ([PR #116](https://github.com/satya1130/CSC325-Capstone/pull/116)): ten chapter-defined tracks in shuffle-bag order, Music On/Off, Next, Now Playing, volume (15% initial setting), and browser-local saved preferences and playback position. It uses one MP3 with virtual track boundaries; browser autoplay restrictions may require a user gesture. [PR #117](https://github.com/satya1130/CSC325-Capstone/pull/117) adds a responsive shared header with compact music controls beside the logo and right-aligned account/navigation links. Neither feature changes authentication, AI, character data or combat rules. See [soundtrack documentation](https://github.com/satya1130/CSC325-Capstone/blob/main/docs/BACKGROUND_MUSIC_SHUFFLE.md). Confirm real-browser playback and audio reuse permissions separately.
 
 ## 3. System architecture
 
@@ -238,13 +243,13 @@ Figma shows the intended design evolution; the implemented site is authoritative
 
 ## 8. Tests, CI/CD and evaluation evidence
 
-**Latest verified merged revision:** `ebb373208157cc776cc4090d31b342b87977a6a1` (November 30, 2026), including [PR #114](https://github.com/satya1130/CSC325-Capstone/pull/114). The following **completed, successful GitHub Actions jobs** were inspected on that revision:
+**Latest verified application revision:** `a0f7c24e19322a322ecc3f6eb485565c7db7bc5b` (December 1, 2026), including merged [PR #116](https://github.com/satya1130/CSC325-Capstone/pull/116) and [PR #117](https://github.com/satya1130/CSC325-Capstone/pull/117). Both main-branch workflows and their job/step results were checked on December 5:
 
 | Evidence | Verified result |
 | --- | --- |
-| [Marvel Clash CI/CD run 46347679415](https://github.com/satya1130/CSC325-Capstone/actions/runs/46347679415) | Setup, dependencies, Django/API test job, AI Eval job and Render **deploy-trigger** job all succeeded |
-| [Django tests run 46347679404](https://github.com/satya1130/CSC325-Capstone/actions/runs/46347679404) | Django checks, MongoDB migrations, 49-character import, repeat import, frontend roster tests and Django tests succeeded |
-| [CI workflow configuration](../.github/workflows/marvel-clash-cicd.yml) | Runs MongoDB 7 test service, Django tests, Node roster tests and 15-case mocked AI evaluation |
+| [Marvel Clash CI/CD run 46724784959](https://github.com/satya1130/CSC325-Capstone/actions/runs/46724784959) | Setup, dependencies, Django/API test job, AI Eval job and Render **deploy-trigger** job all succeeded; roster/music shuffle tests and soundtrack duration validation passed |
+| [Django tests run 46724785017](https://github.com/satya1130/CSC325-Capstone/actions/runs/46724785017) | Django checks, MongoDB migrations, 49-character import, repeat import, frontend roster tests and Django tests succeeded |
+| [CI workflow configuration](../.github/workflows/marvel-clash-cicd.yml) | Runs MongoDB 7 test service, Django tests, Node roster/music tests, soundtrack duration validation and 15-case mocked AI evaluation |
 | [Golden evaluation inputs](../evals/golden_set.json) | 15 saved cases |
 | [Evaluation runner](../evals/run_evals.py) | Offline quality/grounding/consistency checks; configured thresholds fail CI if violated |
 
@@ -258,6 +263,7 @@ cd ..
 python evals/run_evals.py
 node --test frontend/roster/roster.test.cjs
 node --test backend/characters/static/characters/roster-powers-dropdown.test.cjs
+node --test backend/characters/static/characters/background-music.test.cjs
 ```
 
 These commands are instructions, **not a claim that the entire suite was also executed manually for this document**. GitHub Actions success is valid CI evidence, but the deploy-trigger job succeeding only shows that the configured Render hook request succeeded; it does **not** prove every public interaction on Render was independently tested. Live OpenAI usage, signup, roster, Brawl, administration access, image loading and responsive layout should be shown in the final team demo or recorded as separate manual acceptance results. The AI tests evaluate mocked responses, not live provider accuracy.
@@ -274,21 +280,33 @@ All source files, workflows, prompt versions, tests, data and documentation resi
 - [PR #114 — Username-only signup](https://github.com/satya1130/CSC325-Capstone/pull/114)
 - [Commit history](https://github.com/satya1130/CSC325-Capstone/commits/main/) and [GitHub Projects Kanban](https://github.com/users/satya1130/projects/2/views/1)
 
-**Team:** Kyle, Aryan, Salih and Satya. Contributions must be attributed according to PR authorship, issue history and the team's individual peer evaluations, not inferred from the order of names or AI assistance. For explicit implementation-specific credit, see [PR #105](https://github.com/satya1130/CSC325-Capstone/pull/105) (Kyle's Epic 3 work) and each other PR's author/review record. Team members should confirm the final contribution narrative for their presentation.
+| Team member | Main contributions and evidence |
+| --- | --- |
+| Kyle (`wilska1-stack`) | Character data, descriptions and images (team-reported); responsive layout [#62](https://github.com/satya1130/CSC325-Capstone/pull/62); [independent testing](https://github.com/satya1130/CSC325-Capstone/blob/main/docs/sanity-check-kyle.md) ([#81](https://github.com/satya1130/CSC325-Capstone/pull/81), 36 tests at that historical checkpoint); accounts, permissions and selection [#105](https://github.com/satya1130/CSC325-Capstone/pull/105). |
+| Aryan (`AryanGrewal05`) | Character selection/details diagrams and midpoint/LLM presentation support (team-reported); API contract [#56](https://github.com/satya1130/CSC325-Capstone/pull/56); combined filtering and acceptance tests [#65](https://github.com/satya1130/CSC325-Capstone/pull/65); teammate reviews including [#88](https://github.com/satya1130/CSC325-Capstone/pull/88); original music controls and shared soundtrack work [#116](https://github.com/satya1130/CSC325-Capstone/pull/116). |
+| Salih (`JustEmre12`) | Scrum coordination, sprint records, Figma design and usability (team-reported); project hub/templates [#55](https://github.com/satya1130/CSC325-Capstone/pull/55); Django admin, import tests and CI [#61](https://github.com/satya1130/CSC325-Capstone/pull/61); active scope organization [#93](https://github.com/satya1130/CSC325-Capstone/pull/93); shared soundtrack enhancements (team-reported) and responsive header [#117](https://github.com/satya1130/CSC325-Capstone/pull/117). |
+| Satya (`satya1130`) | Django roster development, production fixes [#66](https://github.com/satya1130/CSC325-Capstone/pull/66), MongoDB integration [#88](https://github.com/satya1130/CSC325-Capstone/pull/88), OpenAI features and evaluation [#94](https://github.com/satya1130/CSC325-Capstone/pull/94), [#97](https://github.com/satya1130/CSC325-Capstone/pull/97), [#98](https://github.com/satya1130/CSC325-Capstone/pull/98), [#99](https://github.com/satya1130/CSC325-Capstone/pull/99), [#100](https://github.com/satya1130/CSC325-Capstone/pull/100), [#101](https://github.com/satya1130/CSC325-Capstone/pull/101), deterministic combat [#103](https://github.com/satya1130/CSC325-Capstone/pull/103), arcade UI [#110](https://github.com/satya1130/CSC325-Capstone/pull/110), username-only signup [#114](https://github.com/satya1130/CSC325-Capstone/pull/114), and final submission documentation. |
+
+This summary combines team-reported contributions with linked repository evidence. Shared work is not attributed exclusively to one person; individual peer evaluations remain separate.
 
 ## 10. Submission and final manual verification checklist
 
 - [x] Complete Python/Django source and meaningful commit/PR history on GitHub
-- [x] Current README and this final documentation cover setup, requirements, stack, architecture, UML, database, Figma and CI evidence
-- [x] Green CI evidence on the November 30 merged revision
-- [ ] Confirm the **latest** branch and CI remain green after merging this documentation PR
-- [ ] Manually demonstrate hosted roster, search/filter, images and profile
-- [ ] Verify hosted signup/login/logout and redirect to member-only Brawl
-- [ ] Verify hosted AI fallback/provider behavior and Brawl winner/result
-- [ ] Capture the team’s approximately 10-minute final video and confirm audio/video clarity
-- [ ] Verify each teammate's contribution description
-- [ ] Group manager submits the final repository URL and final video URL according to course instructions
+- [x] README and final guide cover setup, requirements, specifications, architecture, UML, database, Figma and test evidence
+- [x] December 1 main-branch CI/CD and Django tests verified successful
+- [x] Final team presentation URL supplied and documented
+- [x] Team contribution summary and soundtrack/header release notes documented
+- [ ] Review and merge this documentation update; verify checks on the resulting main revision
+- [ ] Verify the final video opens without special permissions, runs approximately 10 minutes, and has clear audio and screen recording
+- [ ] Verify Figma access and rendered documentation/diagram links
+- [ ] Verify hosted roster, filters, images, profiles, signup/login/logout, AI responses/fallbacks, Brawl result, responsive header and music playback
+- [ ] Confirm soundtrack reuse rights and attribution
+- [ ] Confirm team contribution descriptions and review the course rubric
+- [ ] Group Manager checks Brightspace deadline and submits one complete package containing repository and final video links (latest submission is graded)
+- [ ] Each student independently submits their peer evaluation
 
 **Submission repository URL:** https://github.com/satya1130/CSC325-Capstone
+
+**Final presentation video:** https://youtu.be/U4QvSnV-7hU
 
 *Disclaimer: Marvel Clash is an unofficial educational fan project; in-game simulations are fictional and are not claims about Marvel canon.*
