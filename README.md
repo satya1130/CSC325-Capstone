@@ -1,6 +1,44 @@
 # Marvel Clash — CSC 325 Capstone
 
-> **Final CSC 325 submission guide (November 30, 2026):** [Read the consolidated final project documentation](docs/FINAL_CAPSTONE_SUBMISSION.md) for the current requirements, system specifications, installation steps, as-built architecture and UML diagrams, MongoDB schema, Figma designs, passing CI/test evidence and submission checklist. This guide is based on the implemented code and preserves historical sprint material below. **Updated account flow:** signup now uses username, password and confirm password (no required email) after merged [PR #114](https://github.com/satya1130/CSC325-Capstone/pull/114). Older dated notes mentioning a required email describe the pre-PR-114 flow.
+## Final submission (December 5, 2026)
+
+**[Final video presentation](https://youtu.be/U4QvSnV-7hU)** · [Live application](https://csc325-capstone.onrender.com/) · [Final capstone documentation](docs/FINAL_CAPSTONE_SUBMISSION.md)
+
+**Latest verified application revision:** December 1, 2026, `a0f7c24`. [CI/CD passed](https://github.com/satya1130/CSC325-Capstone/actions/runs/46724784959) and [Django tests passed](https://github.com/satya1130/CSC325-Capstone/actions/runs/46724785017). These checks verify the tested revision and deployment trigger, not independent browser acceptance.
+
+### Final documentation index
+
+| Requirement | Documentation |
+| --- | --- |
+| Project requirements | [Active scope and acceptance criteria](docs/FINAL_CAPSTONE_SUBMISSION.md#1-project-purpose-and-requirements) |
+| System specifications | [Software stack](docs/FINAL_CAPSTONE_SUBMISSION.md#2-system-specifications-and-software-stack) |
+| Architecture | [System architecture](docs/FINAL_CAPSTONE_SUBMISSION.md#3-system-architecture) |
+| UML | [Use-case, class and sequence diagrams](docs/FINAL_CAPSTONE_SUBMISSION.md#4-uml-diagrams) |
+| Database design | [MongoDB schema](docs/FINAL_CAPSTONE_SUBMISSION.md#5-database-design) |
+| Installation and run instructions | [Local setup](docs/FINAL_CAPSTONE_SUBMISSION.md#6-setup-and-run-locally) |
+| Figma | [Prototype and design traceability](docs/FINAL_CAPSTONE_SUBMISSION.md#7-figma-prototypes-and-design-traceability) |
+| Testing | [Tests and evaluation](docs/FINAL_CAPSTONE_SUBMISSION.md#8-tests-cicd-and-evaluation-evidence) |
+| Teamwork | [Contribution evidence](docs/FINAL_CAPSTONE_SUBMISSION.md#9-version-control-meaningful-commit-history-and-teamwork) |
+| Submission | [Final checklist](docs/FINAL_CAPSTONE_SUBMISSION.md#10-submission-and-final-manual-verification-checklist) |
+
+### Final soundtrack and header improvements
+
+The December 1 release includes optional background music ([PR #116](https://github.com/satya1130/CSC325-Capstone/pull/116)): ten chapter-defined tracks in shuffle-bag order, Music On/Off, Next, Now Playing, volume (15% initial setting), and browser-local saved preferences and playback position. It uses one MP3 with virtual track boundaries; browser autoplay restrictions may require a user gesture. [PR #117](https://github.com/satya1130/CSC325-Capstone/pull/117) adds a responsive shared header with compact music controls beside the logo and right-aligned account/navigation links. Neither feature changes authentication, AI, character data or combat rules. See [soundtrack documentation](https://github.com/satya1130/CSC325-Capstone/blob/main/docs/BACKGROUND_MUSIC_SHUFFLE.md). Confirm real-browser playback and audio reuse permissions separately.
+
+### Team contributions
+
+| Team member | Main contributions and evidence |
+| --- | --- |
+| Kyle (`wilska1-stack`) | Character data, descriptions and images (team-reported); responsive layout [#62](https://github.com/satya1130/CSC325-Capstone/pull/62); [independent testing](https://github.com/satya1130/CSC325-Capstone/blob/main/docs/sanity-check-kyle.md) ([#81](https://github.com/satya1130/CSC325-Capstone/pull/81), 36 tests at that historical checkpoint); accounts, permissions and selection [#105](https://github.com/satya1130/CSC325-Capstone/pull/105). |
+| Aryan (`AryanGrewal05`) | Character selection/details diagrams and midpoint/LLM presentation support (team-reported); API contract [#56](https://github.com/satya1130/CSC325-Capstone/pull/56); combined filtering and acceptance tests [#65](https://github.com/satya1130/CSC325-Capstone/pull/65); teammate reviews including [#88](https://github.com/satya1130/CSC325-Capstone/pull/88); original music controls and shared soundtrack work [#116](https://github.com/satya1130/CSC325-Capstone/pull/116). |
+| Salih (`JustEmre12`) | Scrum coordination, sprint records, Figma design and usability (team-reported); project hub/templates [#55](https://github.com/satya1130/CSC325-Capstone/pull/55); Django admin, import tests and CI [#61](https://github.com/satya1130/CSC325-Capstone/pull/61); active scope organization [#93](https://github.com/satya1130/CSC325-Capstone/pull/93); shared soundtrack enhancements (team-reported) and responsive header [#117](https://github.com/satya1130/CSC325-Capstone/pull/117). |
+| Satya (`satya1130`) | Django roster development, production fixes [#66](https://github.com/satya1130/CSC325-Capstone/pull/66), MongoDB integration [#88](https://github.com/satya1130/CSC325-Capstone/pull/88), OpenAI features and evaluation [#94](https://github.com/satya1130/CSC325-Capstone/pull/94), [#97](https://github.com/satya1130/CSC325-Capstone/pull/97), [#98](https://github.com/satya1130/CSC325-Capstone/pull/98), [#99](https://github.com/satya1130/CSC325-Capstone/pull/99), [#100](https://github.com/satya1130/CSC325-Capstone/pull/100), [#101](https://github.com/satya1130/CSC325-Capstone/pull/101), deterministic combat [#103](https://github.com/satya1130/CSC325-Capstone/pull/103), arcade UI [#110](https://github.com/satya1130/CSC325-Capstone/pull/110), username-only signup [#114](https://github.com/satya1130/CSC325-Capstone/pull/114), and final submission documentation. |
+
+This summary combines team-reported contributions with linked repository evidence. Shared work is not attributed exclusively to one person; individual peer evaluations remain separate.
+
+**Submission reminder:** The Group Manager submits one complete package; each student submits an individual peer evaluation. The final video link is team-provided; playback, runtime, recording quality, Figma access and live website behavior still require manual confirmation.
+
+> **Final CSC 325 submission guide (December 5, 2026):** [Read the consolidated final project documentation](docs/FINAL_CAPSTONE_SUBMISSION.md) for the current requirements, system specifications, installation steps, as-built architecture and UML diagrams, MongoDB schema, Figma designs, passing CI/test evidence and submission checklist. This guide is based on the implemented code and preserves historical sprint material below. **Updated account flow:** signup now uses username, password and confirm password (no required email) after merged [PR #114](https://github.com/satya1130/CSC325-Capstone/pull/114). Older dated notes mentioning a required email describe the pre-PR-114 flow.
 
 
 **Team:** Satya, Kyle, Aryan, and Salih  
