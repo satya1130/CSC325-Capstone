@@ -1,5 +1,13 @@
 # Marvel Clash — CSC 325 Capstone
 
+> ## 🎤 FINAL PRESENTATION EXPO — Week 14
+>
+> **[OPEN THE COMPLETE 10-MINUTE PRESENTATION SCRIPT →](FINAL_PRESENTATION_EXPO.md)**
+>
+> One-page guide for **Kyle → Aryan → Salih → Satya → Kyle's conclusion**, with all **20 prepared tabs**, verified GitHub source/PR links, the **Scrum recording and presentation-video archive**, speaking notes, timing, the professor's checklist, shared-laptop preparation, and a cloud backup plan.
+>
+> **Also in docs:** [Week 14 Presentation shortcut](docs/WEEK_14_PRESENTATION.md). External logins, Figma, YouTube, MongoDB, Kanban access, and live Render demos must be checked on the presentation laptop before class.
+
 ## Final submission (December 5, 2026)
 
 **[Final video presentation](https://youtu.be/U4QvSnV-7hU)** · [Live application](https://csc325-capstone.onrender.com/) · [Final capstone documentation](docs/FINAL_CAPSTONE_SUBMISSION.md)
